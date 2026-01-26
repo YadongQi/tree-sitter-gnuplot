@@ -1,0 +1,19 @@
+====================
+function_definition
+====================
+
+f(x) = sin(x)
+
+----
+
+(source_file
+  (function_definition
+    (identifier)
+    (parameter_list
+      (identifier))
+    (expression
+      (function_call
+        (builtin_function)
+        (expression_list
+          (expression
+            (identifier)))))))

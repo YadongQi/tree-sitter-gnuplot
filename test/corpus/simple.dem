@@ -1,0 +1,451 @@
+====
+demos/simple.dem from the Gnuplot 6.0.4 source
+====
+
+# Requires data files "[123].dat" from this directory,
+# so change current working directory to this directory before running.
+# gnuplot> set term <term-type>
+# gnuplot> load 'simple.dem'
+#
+set title "Simple Plots" font ",20"
+set key left box
+set samples 50
+set style data points
+
+plot [-10:10] sin(x),atan(x),cos(atan(x))
+pause -1 "Hit return to continue"
+
+set key right nobox
+set samples 100
+plot [-pi/2:pi] cos(x),-(sin(x) > sin(x+1) ? sin(x) : sin(x+1))
+pause -1 "Hit return to continue"
+
+set key left box
+set samples 200
+plot [-3:5] asin(x),acos(x)
+pause -1 "Hit return to continue"
+
+plot [-30:20] besj0(x)*0.12e1 with impulses, [0:*] (x**besj0(x))-2.5 with points
+pause -1 "Hit return to continue"
+
+set samples 400
+plot [-10:10] real(sin(x)**besj0(x))
+pause -1 "Hit return to continue"
+
+set key bmargin center horizontal
+plot [-5*pi:5*pi] [-5:5] real(tan(x)/atan(x)), 1/x
+pause -1 "Hit return to continue"
+
+set key left box
+set autoscale
+set samples 800
+plot [-30:20] sin(x*20)*atan(x)
+pause -1 "Hit return to continue"
+
+plot [-19:19] '1.dat'with impulses ,'2.dat' ,'3.dat' with lines
+pause -1 "Hit return to continue"
+
+reset
+
+----
+
+(source_file
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (string))
+      (set_argument
+        (identifier))
+      (set_argument
+        (string))))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (identifier))
+      (set_argument
+        (identifier))))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (number))))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (identifier))
+      (set_argument
+        (identifier))))
+  (plot_command
+    (plot_item_list
+      (plot_item
+        (range
+          (expression
+            (expression
+              (number)))
+          (expression
+            (number)))
+        (expression
+          (function_call
+            (builtin_function)
+            (expression_list
+              (expression
+                (identifier))))))
+      (plot_item
+        (expression
+          (function_call
+            (builtin_function)
+            (expression_list
+              (expression
+                (identifier))))))
+      (plot_item
+        (expression
+          (function_call
+            (builtin_function)
+            (expression_list
+              (expression
+                (function_call
+                  (builtin_function)
+                  (expression_list
+                    (expression
+                      (identifier)))))))))))
+  (pause_command
+    (expression
+      (number))
+    (string))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (identifier))
+      (set_argument
+        (identifier))))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (number))))
+  (plot_command
+    (plot_item_list
+      (plot_item
+        (range
+          (expression
+            (expression
+              (expression
+                (identifier))
+              (operator)
+              (expression
+                (number))))
+          (expression
+            (identifier)))
+        (expression
+          (function_call
+            (builtin_function)
+            (expression_list
+              (expression
+                (identifier))))))
+      (plot_item
+        (expression
+          (expression
+            (expression
+              (expression
+                (expression
+                  (function_call
+                    (builtin_function)
+                    (expression_list
+                      (expression
+                        (identifier)))))
+                (operator)
+                (expression
+                  (function_call
+                    (builtin_function)
+                    (expression_list
+                      (expression
+                        (expression
+                          (identifier))
+                        (operator)
+                        (expression
+                          (number)))))))
+              (expression
+                (function_call
+                  (builtin_function)
+                  (expression_list
+                    (expression
+                      (identifier)))))
+              (expression
+                (function_call
+                  (builtin_function)
+                  (expression_list
+                    (expression
+                      (expression
+                        (identifier))
+                      (operator)
+                      (expression
+                        (number))))))))))))
+  (pause_command
+    (expression
+      (number))
+    (string))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (identifier))
+      (set_argument
+        (identifier))))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (number))))
+  (plot_command
+    (plot_item_list
+      (plot_item
+        (range
+          (expression
+            (expression
+              (number)))
+          (expression
+            (number)))
+        (expression
+          (function_call
+            (builtin_function)
+            (expression_list
+              (expression
+                (identifier))))))
+      (plot_item
+        (expression
+          (function_call
+            (builtin_function)
+            (expression_list
+              (expression
+                (identifier))))))))
+  (pause_command
+    (expression
+      (number))
+    (string))
+  (plot_command
+    (plot_item_list
+      (plot_item
+        (range
+          (expression
+            (expression
+              (number)))
+          (expression
+            (number)))
+        (expression
+          (expression
+            (function_call
+              (identifier)
+              (expression_list
+                (expression
+                  (identifier)))))
+          (operator)
+          (expression
+            (number)))
+        (plot_option
+          (with_clause
+            (identifier))))
+      (plot_item
+        (range
+          (expression
+            (number)))
+        (expression
+          (expression
+            (expression
+              (expression
+                (identifier))
+              (operator)
+              (expression
+                (function_call
+                  (identifier)
+                  (expression_list
+                    (expression
+                      (identifier)))))))
+          (operator)
+          (expression
+            (number)))
+        (plot_option
+          (with_clause
+            (identifier))))))
+  (pause_command
+    (expression
+      (number))
+    (string))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (number))))
+  (plot_command
+    (plot_item_list
+      (plot_item
+        (range
+          (expression
+            (expression
+              (number)))
+          (expression
+            (number)))
+        (expression
+          (function_call
+            (identifier)
+            (expression_list
+              (expression
+                (expression
+                  (function_call
+                    (builtin_function)
+                    (expression_list
+                      (expression
+                        (identifier)))))
+                (operator)
+                (expression
+                  (function_call
+                    (identifier)
+                    (expression_list
+                      (expression
+                        (identifier))))))))))))
+  (pause_command
+    (expression
+      (number))
+    (string))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (identifier))
+      (set_argument
+        (identifier))
+      (set_argument
+        (identifier))))
+  (plot_command
+    (plot_item_list
+      (plot_item
+        (range
+          (expression
+            (expression
+              (expression
+                (number))
+              (operator)
+              (expression
+                (identifier))))
+          (expression
+            (expression
+              (number))
+            (operator)
+            (expression
+              (identifier))))
+        (range
+          (expression
+            (expression
+              (number)))
+          (expression
+            (number)))
+        (expression
+          (function_call
+            (identifier)
+            (expression_list
+              (expression
+                (expression
+                  (function_call
+                    (builtin_function)
+                    (expression_list
+                      (expression
+                        (identifier)))))
+                (operator)
+                (expression
+                  (function_call
+                    (builtin_function)
+                    (expression_list
+                      (expression
+                        (identifier))))))))))
+      (plot_item
+        (expression
+          (expression
+            (number))
+          (operator)
+          (expression
+            (identifier))))))
+  (pause_command
+    (expression
+      (number))
+    (string))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (identifier))
+      (set_argument
+        (identifier))))
+  (set_command
+    (set_keyword))
+  (set_command
+    (set_keyword)
+    (set_arguments
+      (set_argument
+        (number))))
+  (plot_command
+    (plot_item_list
+      (plot_item
+        (range
+          (expression
+            (expression
+              (number)))
+          (expression
+            (number)))
+        (expression
+          (expression
+            (function_call
+              (builtin_function)
+              (expression_list
+                (expression
+                  (expression
+                    (identifier))
+                  (operator)
+                  (expression
+                    (number))))))
+          (operator)
+          (expression
+            (function_call
+              (builtin_function)
+              (expression_list
+                (expression
+                  (identifier)))))))))
+  (pause_command
+    (expression
+      (number))
+    (string))
+  (plot_command
+    (plot_item_list
+      (plot_item
+        (range
+          (expression
+            (expression
+              (number)))
+          (expression
+            (number)))
+        (expression
+          (string))
+        (plot_option
+          (with_clause
+            (identifier))))
+      (plot_item
+        (expression
+          (string)))
+      (plot_item
+        (expression
+          (string))
+        (plot_option
+          (with_clause
+            (identifier))))))
+  (pause_command
+    (expression
+      (number))
+    (string))
+  (reset_command))
