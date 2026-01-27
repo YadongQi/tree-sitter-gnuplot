@@ -276,6 +276,35 @@
               }
             }
           ]
+        },
+        {
+          "type": "STRING",
+          "value": "via"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_expression_basic"
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": ","
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_expression_basic"
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },

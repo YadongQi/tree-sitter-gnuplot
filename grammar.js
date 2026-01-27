@@ -96,7 +96,9 @@ export default grammar({
         $.expression,
         $._expression_string,
         'using',
-        sep1($.expression, ':')
+        sep1($.expression, ':'),
+        'via',
+        sep1($._expression_basic, ',')
       ),
 
     load_command: $ =>

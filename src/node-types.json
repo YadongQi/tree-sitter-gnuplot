@@ -122,7 +122,15 @@
           "named": true
         },
         {
+          "type": "function_call",
+          "named": true
+        },
+        {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "number",
           "named": true
         },
         {
@@ -1253,6 +1261,10 @@
   },
   {
     "type": "vgrid",
+    "named": false
+  },
+  {
+    "type": "via",
     "named": false
   },
   {
