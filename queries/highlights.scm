@@ -1,13 +1,21 @@
 ;; Keywords (commands)
-(plot_command) @keyword.control
-(splot_command) @keyword.control
-(fit_command) @keyword.control
-(set_command) @keyword.control
-(unset_command) @keyword.control
-(load_command) @keyword.control
-(pause_command) @keyword.control
+;; Core commands
+"plot" @keyword.control
+"splot" @keyword.control
+"fit" @keyword.control
+"set" @keyword.control
+"unset" @keyword.control
+"load" @keyword.control
+"pause" @keyword.control
 (reset_command) @keyword.control
-(loop) @keyword.control.repeat
+"do" @keyword.control.repeat
+"for" @keyword.control.repeat
+
+;; Plot modifiers
+"using" @keyword.operator
+"with" @keyword.operator
+"title" @keyword.operator
+"notitle" @keyword.operator
 
 ;; Function calls
 (function_call
