@@ -1,17 +1,8 @@
-====================
-loop
-====================
+==============================
+do for with in-line body
+==============================
 
 do for [i=1:5] plot sin(i*x)
-
-do for [j=0:10:2] {
-    plot cos(j*x)
-    plot sin(j*x)
-}
-
-do for [k=1:3] {
-    do for [l=1:2] plot k*l*x
-}
 
 ----
 
@@ -36,7 +27,20 @@ do for [k=1:3] {
                       (identifier))
                     (operator)
                     (expression
-                      (identifier)))))))))))
+                      (identifier))))))))))))
+
+==============================
+do for with {} body
+==============================
+
+do for [j=0:10:2] {
+    plot cos(j*x)
+    plot sin(j*x)
+}
+
+----
+
+(source_file
   (loop
     (iterator
       (identifier)
@@ -72,7 +76,19 @@ do for [k=1:3] {
                       (identifier))
                     (operator)
                     (expression
-                      (identifier)))))))))))
+                      (identifier))))))))))))
+
+==============================
+nested loops
+==============================
+
+do for [k=1:3] {
+    do for [l=1:2] plot k*l*x
+}
+
+----
+
+(source_file
   (loop
     (iterator
       (identifier)

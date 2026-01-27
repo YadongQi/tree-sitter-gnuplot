@@ -1,12 +1,8 @@
 ============
-plot_command
+basic function plot
 ============
 
 plot sin(x)
-plot sin(x), cos(x)
-plot 'data.txt' using 1:2
-plot 'data.txt' using 1:2 with lines title "Line plot"
-plot x**2 + 3*x - 5
 
 ----
 
@@ -19,7 +15,17 @@ plot x**2 + 3*x - 5
             (builtin_function)
             (expression_list
               (expression
-                (identifier))))))))
+                (identifier)))))))))
+
+============
+basic plot of two functions
+============
+
+plot sin(x), cos(x)
+
+----
+
+(source_file
   (plot_command
     (plot_item_list
       (plot_item
@@ -35,7 +41,17 @@ plot x**2 + 3*x - 5
             (builtin_function)
             (expression_list
               (expression
-                (identifier))))))))
+                (identifier)))))))))
+
+============
+basic plot of data
+============
+
+plot 'data.txt' using 1:2
+
+----
+
+(source_file
   (plot_command
     (plot_item_list
       (plot_item
@@ -46,7 +62,17 @@ plot x**2 + 3*x - 5
             (expression
               (number))
             (expression
-              (number)))))))
+              (number))))))))
+
+============
+advanced plot of data
+============
+
+plot 'data.txt' using 1:2 with lines title "Line plot"
+
+----
+
+(source_file
   (plot_command
     (plot_item_list
       (plot_item
@@ -63,7 +89,17 @@ plot x**2 + 3*x - 5
             (identifier)))
         (plot_option
           (title_clause
-            (string))))))
+            (string)))))))
+
+============
+plot of expression
+============
+
+plot x**2 + 3*x - 5
+
+----
+
+(source_file
   (plot_command
     (plot_item_list
       (plot_item

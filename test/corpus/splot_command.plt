@@ -1,11 +1,8 @@
 ====================
-splot_command
+basic splot
 ====================
 
 splot x*y
-
-splot datafile using 1:2:($3/$4) with points notitle, \
-      sin(x) + cos(int(y+0.5)) notitle
 
 ----
 
@@ -18,7 +15,18 @@ splot datafile using 1:2:($3/$4) with points notitle, \
             (identifier))
           (operator)
           (expression
-            (identifier))))))
+            (identifier)))))))
+
+====================
+complex splot
+====================
+
+splot datafile using 1:2:($3/$4) with points notitle, \
+      sin(x) + cos(int(y+0.5)) notitle
+
+----
+
+(source_file
   (splot_command
     (plot_item_list
       (plot_item

@@ -1,5 +1,5 @@
 ====================
-load_command
+basic load
 ====================
 
 load "myscript.plt"
