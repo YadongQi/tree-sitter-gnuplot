@@ -7,7 +7,7 @@ x = 42
 ----
 
 (source_file
-  (variable_definition
+  (assignment
     (identifier)
     (expression
       (number))))
@@ -21,7 +21,7 @@ x = -(sin(42) ** 7)
 ----
 
 (source_file
-  (variable_definition
+  (assignment
     (identifier)
     (expression
       (expression

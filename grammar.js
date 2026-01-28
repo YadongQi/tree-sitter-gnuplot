@@ -47,18 +47,31 @@ export default grammar({
         $.load_command,
         $.pause_command,
         $.reset_command,
-        $.variable_definition,
+        $.assignment,
+        $.array_definition,
         $.function_definition,
         $.loop
       ),
 
     // --- Definitions ---
 
-    variable_definition: $ =>
+    assignment: $ =>
       seq(
         field('name', $.identifier),
+        optional(seq(
+          '[', $.expression, ']'
+        )),
         '=',
         $.expression
+      ),
+
+    array_definition: $ =>
+      seq(
+        'array',
+        field('name', $.identifier),
+        '[',
+        $._expression_basic,
+        ']'
       ),
 
     function_definition: $ =>
@@ -259,6 +272,14 @@ export default grammar({
     expression_list: $ =>
       sep1($.expression, ','),
 
+    _array_access: $ =>
+      seq(
+        $.identifier,
+        '[',
+        $.expression,
+        ']'
+      ),
+
     _expression_string: $ =>
       repeat1(choice(
         $.string,
@@ -269,6 +290,7 @@ export default grammar({
       prec.left(choice(
         $.number,
         $.function_call,
+        $._array_access,
         $._expression_string,
         $._expression_unary
       )),

@@ -103,7 +103,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "variable_definition"
+          "name": "assignment"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "array_definition"
         },
         {
           "type": "SYMBOL",
@@ -115,7 +119,7 @@
         }
       ]
     },
-    "variable_definition": {
+    "assignment": {
       "type": "SEQ",
       "members": [
         {
@@ -127,12 +131,66 @@
           }
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "["
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "expression"
+                },
+                {
+                  "type": "STRING",
+                  "value": "]"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "STRING",
           "value": "="
         },
         {
           "type": "SYMBOL",
           "name": "expression"
+        }
+      ]
+    },
+    "array_definition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "array"
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "["
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_expression_basic"
+        },
+        {
+          "type": "STRING",
+          "value": "]"
         }
       ]
     },
@@ -1375,6 +1433,27 @@
         }
       ]
     },
+    "_array_access": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "["
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        },
+        {
+          "type": "STRING",
+          "value": "]"
+        }
+      ]
+    },
     "_expression_string": {
       "type": "REPEAT1",
       "content": {
@@ -1404,6 +1483,10 @@
           {
             "type": "SYMBOL",
             "name": "function_call"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_array_access"
           },
           {
             "type": "SYMBOL",

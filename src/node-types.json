@@ -1,5 +1,73 @@
 [
   {
+    "type": "array_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "function_call",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "assignment",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "builtin_function",
     "named": true,
     "fields": {}
@@ -12,6 +80,14 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "array_definition",
+          "named": true
+        },
+        {
+          "type": "assignment",
+          "named": true
+        },
         {
           "type": "fit_command",
           "named": true
@@ -50,10 +126,6 @@
         },
         {
           "type": "unset_command",
-          "named": true
-        },
-        {
-          "type": "variable_definition",
           "named": true
         }
       ]
@@ -479,6 +551,14 @@
       "required": false,
       "types": [
         {
+          "type": "array_definition",
+          "named": true
+        },
+        {
+          "type": "assignment",
+          "named": true
+        },
+        {
           "type": "fit_command",
           "named": true
         },
@@ -516,10 +596,6 @@
         },
         {
           "type": "unset_command",
-          "named": true
-        },
-        {
-          "type": "variable_definition",
           "named": true
         }
       ]
@@ -576,32 +652,6 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "variable_definition",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": false,
       "required": true,
       "types": [
         {
@@ -716,6 +766,10 @@
   },
   {
     "type": "angles",
+    "named": false
+  },
+  {
+    "type": "array",
     "named": false
   },
   {

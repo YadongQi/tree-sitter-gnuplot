@@ -11,11 +11,15 @@
 "do" @keyword.control.repeat
 "for" @keyword.control.repeat
 
-;; Plot modifiers
+;; array definition
+"array" @type
+
+;; Plot / fit modifiers
 "using" @keyword.operator
 "with" @keyword.operator
 "title" @keyword.operator
 "notitle" @keyword.operator
+"via" @keyword.operator
 
 ;; Function calls
 (function_call
