@@ -25,8 +25,8 @@ export default grammar({
         // parse one line at a time
         repeat(seq(
           optional($._statement),
-          $._newline)
-        ),
+          choice($._newline, ';')
+        )),
         // final statement may not be terminated by a newline
         optional($._statement)
       ),
@@ -47,6 +47,7 @@ export default grammar({
         $.load_command,
         $.pause_command,
         $.reset_command,
+        $.print_command,
         $.assignment,
         $.array_definition,
         $.function_definition,
@@ -129,6 +130,12 @@ export default grammar({
 
     reset_command: _ =>
       'reset',
+
+    print_command: $ =>
+      seq(
+        'print',
+        $.expression_list
+      ),
 
     set_command: $ =>
       seq(
@@ -350,17 +357,18 @@ export default grammar({
 
     builtin_function: _ =>
       choice(
-        'sin',
-        'cos',
-        'tan',
-        'asin',
+        'abs',
         'acos',
+        'asin',
         'atan',
+        'cos',
+        'exp',
         'log',
         'log10',
-        'exp',
+        'sin',
+        'sprintf',
         'sqrt',
-        'abs'
+        'tan',
       ),
 
     // --- Atoms ---

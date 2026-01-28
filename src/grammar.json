@@ -23,8 +23,17 @@
                 ]
               },
               {
-                "type": "SYMBOL",
-                "name": "_newline"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_newline"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": ";"
+                  }
+                ]
               }
             ]
           }
@@ -100,6 +109,10 @@
         {
           "type": "SYMBOL",
           "name": "reset_command"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "print_command"
         },
         {
           "type": "SYMBOL",
@@ -399,6 +412,19 @@
     "reset_command": {
       "type": "STRING",
       "value": "reset"
+    },
+    "print_command": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "print"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression_list"
+        }
+      ]
     },
     "set_command": {
       "type": "SEQ",
@@ -1717,19 +1743,7 @@
       "members": [
         {
           "type": "STRING",
-          "value": "sin"
-        },
-        {
-          "type": "STRING",
-          "value": "cos"
-        },
-        {
-          "type": "STRING",
-          "value": "tan"
-        },
-        {
-          "type": "STRING",
-          "value": "asin"
+          "value": "abs"
         },
         {
           "type": "STRING",
@@ -1737,7 +1751,19 @@
         },
         {
           "type": "STRING",
+          "value": "asin"
+        },
+        {
+          "type": "STRING",
           "value": "atan"
+        },
+        {
+          "type": "STRING",
+          "value": "cos"
+        },
+        {
+          "type": "STRING",
+          "value": "exp"
         },
         {
           "type": "STRING",
@@ -1749,7 +1775,11 @@
         },
         {
           "type": "STRING",
-          "value": "exp"
+          "value": "sin"
+        },
+        {
+          "type": "STRING",
+          "value": "sprintf"
         },
         {
           "type": "STRING",
@@ -1757,7 +1787,7 @@
         },
         {
           "type": "STRING",
-          "value": "abs"
+          "value": "tan"
         }
       ]
     },

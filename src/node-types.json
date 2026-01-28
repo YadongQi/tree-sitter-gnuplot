@@ -113,6 +113,10 @@
           "named": true
         },
         {
+          "type": "print_command",
+          "named": true
+        },
+        {
           "type": "reset_command",
           "named": true
         },
@@ -453,6 +457,21 @@
     }
   },
   {
+    "type": "print_command",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "expression_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "range",
     "named": true,
     "fields": {},
@@ -580,6 +599,10 @@
         },
         {
           "type": "plot_command",
+          "named": true
+        },
+        {
+          "type": "print_command",
           "named": true
         },
         {
@@ -718,6 +741,10 @@
   },
   {
     "type": ":",
+    "named": false
+  },
+  {
+    "type": ";",
     "named": false
   },
   {
@@ -1219,6 +1246,10 @@
   },
   {
     "type": "splot",
+    "named": false
+  },
+  {
+    "type": "sprintf",
     "named": false
   },
   {

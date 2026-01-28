@@ -1,5 +1,5 @@
 ====================
-unset_command
+unset command
 ====================
 
 unset xrange

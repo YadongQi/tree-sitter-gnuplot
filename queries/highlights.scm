@@ -10,6 +10,7 @@
 (reset_command) @keyword.control
 "do" @keyword.control.repeat
 "for" @keyword.control.repeat
+"print" @keyword.control
 
 ;; array definition
 "array" @type
